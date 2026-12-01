@@ -105,6 +105,10 @@ class Held:
 
 class Bot:
     def __init__(self, hello):
+        if hello.get("protocol") != "agent-fun/replay/v2":
+            raise ValueError("unsupported replay protocol: %r" % (hello.get("protocol"),))
+        if "capital" not in hello or "caps" not in hello:
+            raise ValueError("hello missing capital/caps")
         self.hello = hello
         self.caps = hello["caps"]
         self.tx_fee = int(hello["fees"]["base_fee_lamports"]) + int(
